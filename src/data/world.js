@@ -1,8 +1,9 @@
+import {jewelLoot} from "./jewelry.js";
 import {armorDrops} from "./armor.js";
 export const ENEMIES = {
   scout:{name:"Sentinela Esquecida",sprite:"skeleton",level:1,hp:104,attack:13,defense:2,xp:55,gold:16,loot:[{item:"bone",chance:1,min:1,max:3},{item:"etherE",chance:.8,min:1,max:2},{item:"potion",chance:.25,min:1,max:1}]},
-  guardian:{name:"Guardião das Ruínas",sprite:"guardian",level:2,hp:218,attack:20,defense:4,xp:72,gold:25,loot:[{item:"etherE",chance:1,min:2,max:4},{item:"bone",chance:1,min:1,max:3},{item:"core",chance:.65,min:1,max:1},{item:"grimoire",chance:.45,min:1,max:1},{item:"guardianRing",chance:.035,min:1,max:1},...armorDrops.guardian]},
-  overseer:{name:"Vigia Abissal",sprite:"guardian",level:5,hp:385,attack:28,defense:7,xp:145,gold:55,loot:[{item:"etherD",chance:1,min:2,max:4},{item:"etherE",chance:1,min:3,max:5},{item:"core",chance:.85,min:1,max:2},{item:"guardianRing",chance:.09,min:1,max:1},{item:"grimoire",chance:.7,min:1,max:1},...armorDrops.overseer]}
+  guardian:{name:"Guardião das Ruínas",sprite:"guardian",level:2,hp:218,attack:20,defense:4,xp:72,gold:25,loot:[{item:"etherE",chance:1,min:2,max:4},{item:"bone",chance:1,min:1,max:3},{item:"core",chance:.65,min:1,max:1},{item:"grimoire",chance:.45,min:1,max:1},{item:"guardianRing",chance:.035,min:1,max:1},...armorDrops.guardian,...jewelLoot.guardian,{item:"cryptDaggers",chance:.12,min:1,max:1}]},
+  overseer:{name:"Vigia Abissal",sprite:"guardian",level:5,hp:385,attack:28,defense:7,xp:145,gold:55,loot:[{item:"etherD",chance:1,min:2,max:4},{item:"etherE",chance:1,min:3,max:5},{item:"core",chance:.85,min:1,max:2},{item:"guardianRing",chance:.09,min:1,max:1},{item:"grimoire",chance:.7,min:1,max:1},...armorDrops.overseer,...jewelLoot.overseer,{item:"watchCrossbow",chance:.14,min:1,max:1}]}
 };
 export const CAMPAIGN = [
   {id:"arrival",title:"Chegada a Veyr",text:"Veyr é uma cidade fronteiriça que cresceu ao redor das rotas de comércio de Éter. A Ordem dos Aventureiros oferece uma primeira missão: investigar uma sentinela nas ruínas próximas.",objective:"Registre-se e investigue a passagem antiga.",button:"Aceitar missão",enemy:"scout"},

@@ -23,7 +23,7 @@ test("dados de conteúdo não têm referências inválidas",()=>{
  for(const p of PORTALS.filter(p=>!p.planned))assert.ok(ENEMIES[p.enemy]);
  for(const r of RECIPES){assert.ok(ITEMS[r.item]);for(const id of Object.keys(r.ingredients))assert.ok(ITEMS[id]);}
 });
-test("36 combinações de raça/classe geram personagens válidos",()=>{
+test("42 combinações de raça/classe geram personagens válidos",()=>{
  for(const raceId of Object.keys(RACES))for(const classId of Object.keys(CLASSES)){
   const state=createCharacter({name:"Aventureiro",raceId,classId});
   assert.equal(state.player.hp,getStats(state.player).hp);assert.ok(state.player.knownSkills.length>=4);

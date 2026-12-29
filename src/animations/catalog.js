@@ -3,6 +3,8 @@ const fx=(shape,color,variant=1,target="opponent")=>({shape,color,variant,target
 const self=(shape,color,n)=>fx(shape,color,n,"ally");
 const summon=(color,n)=>fx("summon",color,n,"familiar");
 export const effects={
+ twin:fx("slash","#d7f2ff",2),stealth:self("wave","#9568db",2),cut:fx("slash","#d42e49",3),ambush:fx("slash","#d799ff",4),smoke:fx("swarm","#a8afc2",3),
+ silent:fx("slash","#ff183e",1),dance:fx("slash","#ff677d",4),acid:fx("swarm","#b5ff33",2),detonate:fx("burst","#73ff55",3),mirror:self("wave","#933aff",3),phase:fx("slash","#bb69ff",3),
  basic:fx("slash","#ffe9bc"), brace:self("shield","#a3dbff",2),potion:self("heal","#ff6678",3),
  raise:summon("#bf82ff",1),curse:fx("seal","#c18aff",1),shadow:fx("orb","#a056fe",2),
  soulDrain:fx("drain","#86ffdd",2),boneGuard:self("bones","#fff2c5",1),
@@ -27,7 +29,7 @@ export const effects={
  gale:fx("volley","#acfaff",2),thunder:fx("lightning","#98baff",3),
  shot:fx("volley","#e5feb1",1),venom:fx("volley","#95ed60",2),dodge:self("wave","#a2e0ff",1),
  pierce:fx("volley","#fff2a1",3),snare:fx("chains","#81ed9a",1),
- mark:fx("seal","#9cf85c",4),killshot:fx("volley","#ffad51",4),
+ mark:fx("volley","#ff7745",2),killshot:fx("volley","#ffad51",4),
  trip:fx("chains","#efce81",3),riposte:fx("volley","#63daff",2),
  scout:fx("slash","#ffaf6c",2),guardian:fx("slam","#ff844e",4),
  overseer:fx("beam","#d481ff",3),enemy:fx("slash","#ff7563"),pet:fx("slash","#ba9cff",2),

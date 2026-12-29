@@ -1,5 +1,5 @@
 // Os dois acabamentos contam para o mesmo conjunto. Cada posição só conta uma vez.
-export const slots={weapon:"Arma",shield:"Escudo",helmet:"Elmo",armor:"Peitoral",boots:"Botas",accessory:"Acessório"};
+export const slots={weapon:"Arma",shield:"Escudo",helmet:"Elmo",armor:"Peitoral",boots:"Botas",accessory:"Anel",neck:"Colar",wrist:"Bracelete",relic:"Relíquia"};
 export const sets={
  sentinel:{
   name:"Sentinela de Vhalmor",place:"Cripta de Vhalmor",enemy:"guardian",
@@ -43,4 +43,37 @@ export function setProgress(equipment,id){
  const tiers=Object.entries(set.bonus).map(([n,bonus])=>({label:n+" peças",active:count>=Number(n),bonus}));
  tiers.push({label:"3 forjadas",active:forged===3,bonus:set.complete});
  return {count,forged,tiers};
+}
+
+// IDs antigos continuam válidos para tecido. Cada rolagem usa a variante do herói.
+export const fabrics={cloth:"Tecido",leather:"Couro",plate:"Placas"};
+export function fabric(p){
+ if(p.classId==="warrior")return p.branch==="berserker"?"leather":"plate";
+ return ["archer","rogue"].includes(p.classId)?"leather":"cloth";
+}
+export function variant(id,material){
+ const base=armorItems[id]?.baseId||id;
+ return material==="cloth"?base:base+"_"+material;
+}
+export function personalLoot(table,p){
+ return table.map(d=>armorItems[d.item]?{...d,item:variant(d.item,fabric(p))}:d);
+}
+const traits={
+ cloth:{helmet:"spi",armor:"int",boots:"spi"},
+ leather:{helmet:"dex",armor:"str",boots:"agi"},
+ plate:{helmet:"vit",armor:"str",boots:"vit"}
+};
+for(const [id,it] of Object.entries(armorItems)){
+ const baseBonus=it.bonus;
+ for(const [material,label] of Object.entries(fabrics)){
+  const key=variant(id,material),n=it.forged?2:1;
+  const bonus={...baseBonus,[traits[material][it.slot]]:n};
+  if(material==="plate"&&it.slot==="armor")bonus.defense++;
+  if(material==="cloth"&&it.slot==="armor")bonus.defense--;
+  armorItems[key]={...it,baseId:id,material,name:it.name+" · "+label,bonus};
+  if(material!=="cloth"&&it.forged){
+   const recipe=armorRecipes.find(r=>r.item===id);
+   armorRecipes.push({...recipe,id:key,item:key,ingredients:{...recipe.ingredients,[material==="plate"?"iron":"wood"]:material==="plate"?recipe.ingredients.iron+1:2}});
+  }
+ }
 }

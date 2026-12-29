@@ -1,3 +1,4 @@
+import {variant,fabric} from "../src/data/armor.js";
 // Uma rota completa de cada portal para cada classe, sem alterar PV dos oponentes.
 import {createCharacter} from "../src/engine/state.js";
 import {chooseRoom,continueRun,enterPortal,performAction} from "../src/engine/combat.js";
@@ -31,7 +32,7 @@ for(const cl of Object.keys(arsenal)){
   else{
    s.campaignStage=2;p.level=5;p.attributes.vit=8;
    p.knownSkills.push(...CLASSES[cl].unlock);
-   p.equipment.weapon=arsenal[cl][2];p.equipment.armor="etherArmor";
+   p.equipment.weapon=arsenal[cl][2];p.equipment.armor=variant("etherArmor",fabric(p));
   }
   assert.ok(enterPortal(s,id).ok);
   let turns=0;

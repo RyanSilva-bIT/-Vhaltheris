@@ -1,3 +1,4 @@
+import {syncRangedWeapon} from "../src/engine/state.js";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {SKILLS} from "../src/data/skills.js";
@@ -11,7 +12,7 @@ import {phases,play,toggle,controls} from "../src/animations/engine.js";
 import {battleView} from "../src/ui/battle.js";
 function setup(classId="necromancer",branch=null){
  const state=createCharacter({name:"Humanus",raceId:"undead",classId});
- state.player.level=4;state.player.branch=branch;
+ state.player.level=4;state.player.branch=branch;syncRangedWeapon(state.player);
  state.player.knownSkills.push(...CLASSES[classId].unlock);
  beginCombat(state,"overseer");state.player.hp-=40;
  return state;
@@ -29,7 +30,7 @@ test("catálogo completo, coordenadas finitas e pixels em cada desenho",()=>{
   assert.ok(count>0,id);
  }
 });
-test("57 habilidades passam pelo motor com efeitos válidos e sem replay no HTML",()=>{
+test("68 habilidades passam pelo motor com efeitos válidos e sem replay no HTML",()=>{
  const seen=new Set();
  for(const [id,c] of Object.entries(CLASSES))for(const branch of c.branches){
   for(const key of [...c.skills,...c.unlock,...pathArts(branch).map(a=>a.id)]){

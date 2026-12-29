@@ -1,3 +1,4 @@
+import {edition} from "../src/edition.js";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {rankAt,points,xpNeeded} from "../src/data/balance.js";
@@ -29,7 +30,7 @@ test("migra save 0.2, guarda backup e preserva itens",()=>{
  const data={[SAVE_KEY]:JSON.stringify(s)};
  const n=loadGame({getItem:k=>data[k],setItem:(k,v)=>data[k]=v});
  assert.equal(n.battle,null);assert.equal(n.player.rank,"E");assert.equal(points(n.player),8);
- assert.deepEqual(n.player.inventory,s.player.inventory);assert.equal(data['vhaltheris-backup-02'],data[SAVE_KEY]);
+ assert.deepEqual(n.player.inventory,s.player.inventory);assert.equal(data[edition.backup],data[SAVE_KEY]);
 });
 test("recarga não gasta turno nem mana em tentativa inválida",()=>{
  const s=portal();performAction(s,"shadow");const snapshot=JSON.stringify(s);
@@ -57,7 +58,7 @@ test("selo exige ouro e materiais sem consumir em caso de falha",()=>{
 test("renderiza todas as abas e exibe custos, atributos e previsão",()=>{
  const s=portal(),ui={selectedRecipe:"sealRecipe"};
  for(const render of [...Object.values(views),battleView]){
-  const html=shell(s,render(s,ui));assert.ok(html.includes("ALPHA 0.5"));assert.doesNotMatch(html,/NaN|undefined/);
+  const html=shell(s,render(s,ui));assert.ok(html.includes("ALPHA 0.6"));assert.doesNotMatch(html,/NaN|undefined/);
  }
  assert.match(views.craftView(s,ui),/50 \/ 120/);
  assert.match(views.skillsView(s,ui),/Inteligência/);

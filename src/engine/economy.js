@@ -33,7 +33,7 @@ export function gatherResource(state,professionId){
 export function equipItem(state,id){
   if(state.battle?.status==="active")return {ok:false,message:"Troque equipamentos fora de combate."};
   const p=state.player,item=ITEMS[id];if(item?.type!=="equipment"||!p.inventory[id])return {ok:false,message:"Equipamento indisponível."};
-  if(!canEquip(p,id))return {ok:false,message:"Equipamento exclusivo de outra classe."};
+  if(!canEquip(p,id))return {ok:false,message:"Equipamento incompatível com sua classe ou especialização."};
   const old=p.equipment[item.slot];removeItem(p,id,1);if(old)addItem(p,old,1);p.equipment[item.slot]=id;
   const stats=getStats(p);p.hp=clamp(p.hp,0,stats.hp);p.mana=clamp(p.mana,0,stats.mana);
   return {ok:true,message:item.name+" equipado."};

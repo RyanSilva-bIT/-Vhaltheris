@@ -22,7 +22,7 @@ test("Armas e escudos respeitam as seis classes e a mão secundária",()=>{
   assert.equal(p.equipment.weapon,base);
   for(const [id,item] of Object.entries(weapons)){
    addItem(p,id);const old=JSON.stringify(s);
-   assert.equal(equipItem(s,id).ok,item.classId===cl);
+   assert.equal(equipItem(s,id).ok,item.classId===cl&&!item.branch);
    if(item.classId!==cl){
     assert.equal(JSON.stringify(s),old);
     assert.match(inventoryView(s,{selectedItem:id}),/Classe incompatível/);

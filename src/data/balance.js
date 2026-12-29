@@ -2,7 +2,7 @@
 export const ranks = [[1,"E"],[21,"D"],[41,"C"],[61,"B"],[81,"A"],[101,"S"]];
 export const rankAt = level => ranks.filter(([min])=>level>=min).at(-1)[1];
 export const xpNeeded = level => 100 + 35*(level-1);
-export const points = p => (p.level-1)*2-Object.values(p.attributes||{}).reduce((a,b)=>a+b,0);
+export const points = p => Math.max(0,(p.level-1)*2-Object.values(p.attributes||{}).reduce((a,b)=>a+b,0));
 export const attributes = {
  str:["Força","+1 de dano físico e básico"],
  int:["Inteligência","+1 de dano mágico e de ataque da invocação"],

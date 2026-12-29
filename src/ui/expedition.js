@@ -1,3 +1,4 @@
+import {imagePath,sceneId} from "./scenes.js";
 import {room} from "../engine/expedition.js";
 import {dungeons} from "../data/dungeons.js";
 import {PORTALS} from "../data/world.js";
@@ -10,7 +11,7 @@ export function expeditionView(state){
  const d=dungeons[r.id];
  const art=step===0?(r.id==="crypt"?"skeleton":"guardian"):step===4?"guardian":step===2?(d.foes[r.index].id==="scout"?"skeleton":"guardian"):null;
  return `<section class="panel journey ${r.id}">
- <div class="journey-scene" style="--scene:url(${ASSETS.scenes.dungeon})">
+ <div class="journey-scene" style="--scene:url(${imagePath(sceneId(state))})">
  <div><span class="eyebrow">RANK ${p.rank} · ${p.name}</span><h2>${scene.title}</h2></div>
  ${art?sprite(art,scene.title,"journey-foe"):""}</div>
  <div class="panel-pad"><div class="journey-track">${["Entrada","Caminhos","Travessia","Enigma","Chefe"].map((name,i)=>`<span class="${i===step?"here":i<step?"past":""}">${name}</span>`).join("")}</div>

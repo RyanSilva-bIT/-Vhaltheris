@@ -11,11 +11,12 @@
 main{max-width:1050px;padding:18px;margin:auto}header,form{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0}a{color:#efd2a3}select{max-width:100%;background:#16222d;color:#f1dcaf;border:1px solid #8c7751;padding:10px;border-radius:5px}label{display:grid;gap:6px;font-size:14px;flex:1;min-width:min(195px,100%)}#info{line-height:1.6;min-height:56px;margin-bottom:12px}form{align-items:end}.battle-controls,.combat-log{display:none}
 </style>
 <link rel="stylesheet" href="styles/audio.css">
+<link rel="stylesheet" href="styles/heroes.css">
 </head>
 <body><main>
 <header><h1>Prévia de efeitos</h1><a href="index.html">Voltar ao jogo</a></header>
 <p class="muted">Cada teste começa do zero e não altera o seu personagem.</p>
-<form><label>Classe<select id="hero"></select></label><label>Técnica<select id="art"></select></label>
+<form><label>Raça<select id="race"></select></label><label>Classe<select id="hero"></select></label><label>Técnica<select id="art"></select></label>
 <label>Adversário<select id="foe"></select></label><button class="primary">Reproduzir</button></form>
 <p id="info"></p><div id="stage"></div>
 </main><script type="module" src="src/animations/preview.js"></script></body></html>

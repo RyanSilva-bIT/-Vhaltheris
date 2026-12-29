@@ -8,7 +8,7 @@ export const dungeons={
   speech:"“Meu irmão ficou sob os espinhos. Se encontrar o anel dele, devolva-o à água. E lembre-se, o sino da cripta só toca pelos vivos.”",
   clue:"O sino dos vivos",trial:"Três nichos cercam um sino. Uma inscrição pergunta por quem ele deve tocar. Lá embaixo, o Guardião das Ruínas arrasta o martelo.",
   answers:["Pelos vivos","Pelos mortos","Pelos reis"],correct:0,
-  bossText:"A última porta se parte. O Guardião das Ruínas segura uma corrente ligada ao coração da cripta. Derrube-o para libertar os mortos.",
+  bossText:"Você entra na sala do trono de Vhalmor. O Guardião das Ruínas segura uma corrente ligada ao coração da cripta. Derrube-o para libertar os mortos.",
   roads:[
    ["Capela de sal","Ajoelhar-se no altar","Uma luz atravessa os vitrais. A bênção da capela endurece sua pele. O sacristão desembainha uma lâmina."],
    ["Ossuário de espinhos","Buscar o anel entre os ossos","Você encontra um anel e cristais. Espinhos rasgam sua proteção. Um caçador salta do teto."],
@@ -21,7 +21,7 @@ export const dungeons={
   speech:"“Traga o selo dos meus companheiros. A Fenda roubou minha voz. Quem me ouve fala com o eco. Não responda quando o espelho chamar seu nome.”",
   clue:"O eco exige silêncio",trial:"O espelho da Fenda murmura seu nome com a voz de alguém que você perdeu. Uma mão surge atrás do vidro.",
   answers:["Dizer seu nome","Chamar a sentinela","Ficar em silêncio"],correct:2,
-  bossText:"O reflexo se desfaz. O Vigia Abissal abre o olho acima da correnteza. A cada terceiro turno ele invoca o Eclipse.",
+  bossText:"O reflexo se desfaz e revela o trono submerso. O Vigia Abissal abre o olho acima da correnteza. A cada terceiro turno ele invoca o Eclipse.",
   roads:[
    ["Farol submerso","Acender o farol","A chama azul envolve sua armadura. Um mergulhador morto escala a escadaria."],
    ["Recife de vidro","Extrair os cristais","Você recupera o selo de uma expedição e cristais de Éter. Lascas atravessam a armadura. Algo se move na água."],

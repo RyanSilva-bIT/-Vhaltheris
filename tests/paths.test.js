@@ -19,8 +19,8 @@ function cast(s,id){
  const a=performAction(s,id,()=>0);
  assert.ok(a.ok,id+" "+a.message);return s.battle.lastAction;
 }
-test("13 ramos × 6 raças × 2 técnicas em combate e no grimório",()=>{
- assert.equal(Object.keys(PATH_SKILLS).length,26);
+test("16 ramos × 6 raças × 2 técnicas em combate e no grimório",()=>{
+ assert.equal(Object.keys(PATH_SKILLS).length,32);
  for(const branch in BRANCHES)for(const race in RACES){
   assert.equal(pathArts(branch).length,2);
   for(const k of pathArts(branch)){
@@ -53,11 +53,11 @@ test("nível, custo e maestria na troca de ramo e no save",()=>{
 test("necromante · guarda, comando, maldição e drenagem",()=>{
  const s=build("sovereign");cast(s,"marshal");const pet=s.battle.summon;
  const d=cast(s,"legion").damage;
- assert.equal(d,16+getStats(s.player).attack-7+2*pet.attack+pet.attack-7);
+ assert.equal(d,16+getStats(s.player).attack+getStats(s.player).magic-7+2*pet.attack+pet.attack-7);
  const r=build("ruin");cast(r,"plague");assert.equal(r.battle.dot.ticks,2);
  cast(r,"rupture");assert.equal(r.battle.curse,0);assert.equal(r.battle.dot.ticks,1);
  const u=build("soul");u.player.hp=40;u.player.mana=40;
- assert.equal(cast(u,"siphon").damage,12+getStats(u.player).attack-7+14);
+ assert.equal(cast(u,"siphon").damage,12+getStats(u.player).attack+getStats(u.player).magic-7+14);
  cast(u,"vessel");assert.equal(u.player.mana,51);
 });
 test("guerreiro · reflexo, defesa, custo de PV e fúria",()=>{
@@ -77,7 +77,7 @@ test("bruxo · sacrifício e pulsos",()=>{
  const p=build("pact");cast(p,"imp");cast(p,"tithe");cast(p,"offering");
  assert.equal(p.battle.summon,null);assert.equal(p.battle.wait.imp,0);
  const c=build("chaos");cast(c,"cinder");assert.equal(c.battle.dot.ticks,2);
- assert.equal(cast(c,"flare").damage,22+getStats(c.player).attack-7+36);
+ assert.equal(cast(c,"flare").damage,22+getStats(c.player).attack+getStats(c.player).magic-7+36);
  assert.equal(c.battle.dot,null);
 });
 test("xamã · espírito, vento e interrupção",()=>{
@@ -88,7 +88,7 @@ test("xamã · espírito, vento e interrupção",()=>{
  t.battle.turn=3;assert.equal(cast(t,"thunder").received,0);
 });
 test("arqueiro · execução, controle e contraflecha",()=>{
- const h=build("hunter");assert.equal(cast(h,"mark").damage,15+getStats(h.player).attack);
+ const h=build("hunter");assert.equal(cast(h,"mark").damage,Math.round(1.5*(15+getStats(h.player).attack)));
  h.battle.enemyHp=125;assert.ok(cast(h,"killshot").damage>=80);
  const r=build("ranger");r.battle.wait.dodge=2;cast(r,"trip");assert.equal(r.battle.wait.dodge,0);
  r.battle.turn=3;r.player.hp=50;assert.equal(cast(r,"riposte").received,0);assert.equal(r.player.hp,65);

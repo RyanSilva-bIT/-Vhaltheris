@@ -1,3 +1,4 @@
+import {personalLoot} from "../data/armor.js";
 import {advanceRoom,combatStats} from "./expedition.js";
 import {usableSkills} from "../data/paths.js";
 import {pathEffects} from "./pathEffects.js";
@@ -54,7 +55,7 @@ export function continueRun(state){
 }
 function win(state,rng){
   const b=state.battle,p=state.player,e=b.foe||ENEMIES[b.enemyId];b.status="won";
-  const drops=rollLoot(e.loot,rng);
+  const drops=rollLoot(personalLoot(e.loot,p),rng);
   if(b.after==="trial"&&state.run?.index===1){
     drops.push({item:b.portalId==="crypt"?"etherE":"etherD",quantity:2});
   }
@@ -79,10 +80,12 @@ export function performAction(state,skillId,rng=Math.random){
   const e=b.foe||ENEMIES[b.enemyId],stats=combatStats(getStats(p),b);
   let skill=SKILLS[skillId],isPotion=skillId==="potion";
   const defend=skillId==="brace";
+
   if(b.wait[skillId]>0)return {ok:false,message:"Ação em recarga."};
   if(isPotion&&p.hp>=stats.hp)return {ok:false,message:"Vida cheia."};
   if(isPotion){if(!p.inventory.potion)return {ok:false,message:"Você não possui poções."};}
   else if(!defend&&(!skill||!usableSkills(p).includes(skillId)||p.mana<skill.cost))return {ok:false,message:"Habilidade indisponível ou mana insuficiente."};
+  if(skill?.branch==="hunter"&&ITEMS[p.equipment.weapon]?.icon!=="crossbow")return {ok:false,message:"Equipe uma balestra para usar a técnica."};
   if(skill?.blood&&p.hp<=skill.blood)return {ok:false,message:"Vida insuficiente para o sacrifício."};
   for(const key of Object.keys(b.wait))b.wait[key]=Math.max(0,b.wait[key]-1);
   b.wait[skillId]=cooldown(skillId,skill);
@@ -96,18 +99,41 @@ export function performAction(state,skillId,rng=Math.random){
   }else if(isPotion){removeItem(p,"potion");p.hp=clamp(p.hp+ITEMS.potion.heal,0,stats.hp);events.push({text:"Você usou uma poção de vida.",kind:"good"});}
   else {
     p.mana-=skill.cost;p.mastery[skillId]=(p.mastery[skillId]||0)+1;
+    const marked=b.boltMark>0;
     const effect=skill.branch?pathEffects(skill,b,p,e,stats,events):{bonus:0,stop:false};
     skipEnemy=effect.stop;
+    const note=text=>events.push({text,kind:"magic"});
+    if(skillId==="stealth"){b.hiddenStrike=true;skipEnemy=true;note("Furtividade · ataque evitado. Próximo golpe +40%.");}
+    if(skillId==="smoke"){b.mist=2;note("Fumaça · precisão inimiga reduzida.");}
+    if(skillId==="mirror"){b.cloneTurns=4;note("Clone Sombrio · 3 turnos.");}
+    if(skillId==="phase"){skipEnemy=true;note("Passo Dimensional · ataque evitado.");}
+    if(skillId==="cut")b.bleeding=3;
+    if(skillId==="acid")b.corrosion=4;
     if(["damage","curse","stun","drain"].includes(skill.kind)){
-      damage=Math.max(1,effect.bonus+(physical.includes(skillId)||skill.physical?stats.physical:stats.magic)+Math.floor(skill.power+stats.attack*(skill.scale||0)-e.defense));
-      if(stats.crit && rng()*100<stats.crit){visual.critical=true;damage=Math.round(damage*1.5);events.push({text:"Acerto crítico!",kind:"good"});}
-      if(b.curse>0)damage=Math.round(damage*1.3);
+      const armor=b.corrosion?Math.max(0,e.defense-5):e.defense;
+      if(skillId==="silent"&&b.enemyHp<e.hp*.4)effect.bonus+=38;
+      if(skillId==="detonate"&&b.corrosion){effect.bonus+=18*b.corrosion;note("Veneno consumido · +"+18*b.corrosion+" de dano.");b.corrosion=0;}
+      if(skillId==="ambush"&&b.hiddenStrike)effect.bonus+=14;
+      damage=Math.max(1,effect.bonus+(physical.includes(skillId)||skill.physical?stats.physical:stats.magic)+Math.floor(skill.power+stats.attack*(skill.scale||0)-armor));
+      if(b.hiddenStrike){damage=Math.round(damage*1.4);b.hiddenStrike=false;note("Ataque furtivo · +40%.");}
+      if(skill.hits){
+        const parts=Array.from({length:skill.hits},(_,i)=>{
+          const base=Math.max(1,Math.floor(damage/skill.hits)+(i<damage%skill.hits?1:0));
+          const crit=rng()*100<stats.crit;
+          if(crit)visual.critical=true;
+          return {value:crit?Math.round(base*1.5):base,crit};
+        });
+        damage=parts.reduce((n,x)=>n+x.value,0);
+        note(parts.map(x=>x.value+(x.crit?" crítico":"")).join(" + "));
+      }else if(stats.crit && rng()*100<stats.crit){visual.critical=true;damage=Math.round(damage*1.5);events.push({text:"Acerto crítico!",kind:"good"});}
+      if(b.curse>0||marked)damage=Math.round(damage*1.3);
       if(skill.breakSeal)b.curse=0;
       visual.direct=Math.min(b.enemyHp,damage);
       b.enemyHp=Math.max(0,b.enemyHp-damage);
       events.push({text:skill.name+" causou "+damage+" de dano.",kind:"good"});
     }
-    if(skill.kind==="curse"){b.curse=skill.duration+1;events.push({text:"Alvo amaldiçoado: recebe +30% de dano.",kind:"magic"});}
+    if(skillId==="mark"){b.boltMark=skill.duration+1;events.push({text:"Presa marcada · +30% de dano recebido por 3 turnos.",kind:"magic"});}
+    else if(skill.kind==="curse"){b.curse=skill.duration+1;events.push({text:"Alvo amaldiçoado: recebe +30% de dano.",kind:"magic"});}
     if(skill.kind==="stun"){skipEnemy=true;events.push({text:"O inimigo foi imobilizado.",kind:"magic"});}
     if(skill.kind==="guard"){b.guard=skill.power;b.reflect=!!skill.reflect;events.push({text:"Proteção erguida: "+skill.power+" de absorção.",kind:"magic"});}
     if(skill.kind==="heal"){const heal=Math.min(skill.power,stats.hp-p.hp);p.hp+=heal;events.push({text:"Você recuperou "+heal+" PV.",kind:"good"});}
@@ -116,6 +142,24 @@ export function performAction(state,skillId,rng=Math.random){
       b.summon={...skill.summon,hp:skill.summon.hp,maxHp:skill.summon.hp,attack:skill.summon.attack+(stats.summonBonus||0)};
       events.push({text:b.summon.name+" surgiu e está ao seu lado.",kind:"magic"});
     }
+  }
+  if(b.cloneTurns){
+    if(damage>0&&b.enemyHp>0){
+      const hit=Math.min(b.enemyHp,Math.round(damage*.55));
+      b.enemyHp-=hit;damage+=hit;visual.direct+=hit;
+      events.push({text:"Clone Sombrio · −"+hit+" PV.",kind:"magic"});
+    }
+    b.cloneTurns--;
+  }
+  for(const [key,label,amount] of [["bleeding","Sangramento",7],["corrosion","Veneno",9]]){
+    if(!b[key]||b.enemyHp<=0)continue;
+    const hit=Math.min(amount,b.enemyHp);
+    b.enemyHp-=hit;b[key]--;visual.tick+=hit;damage+=hit;
+    events.push({text:label+" · −"+hit+" PV.",kind:"magic"});
+  }
+  if(b.mist){
+    if(b.enemyHp>0&&!skipEnemy&&rng()<.5){skipEnemy=true;events.push({text:"O inimigo errou na fumaça.",kind:"good"});}
+    b.mist--;
   }
   visual.heal=Math.max(0,p.hp-startHp);
   if(b.enemyHp>0&&b.summon?.hp>0){
@@ -140,6 +184,7 @@ export function performAction(state,skillId,rng=Math.random){
     if((defend||b.guard>0&&move.special)&&!move.summon){
       blocked=Math.floor(d*0.8);d-=blocked;
     }
+
     if(move.summon){const hit=Math.min(d,b.summon.hp);visual.hit=hit;b.summon.hp-=hit;events.push({text:e.name+" atingiu sua invocação: −"+hit+" PV.",kind:"bad"});}
     else{const absorbed=Math.min(b.guard,d);blocked+=absorbed;d-=absorbed;b.guard=0;visual.hit=Math.min(p.hp,d);p.hp=Math.max(0,p.hp-d);received=d;events.push({text:move.name+": −"+d+" PV"+(blocked?" ("+blocked+" bloqueados)":"")+".",kind:"bad"});}
     if(b.reflect&&!move.summon){
@@ -151,8 +196,10 @@ export function performAction(state,skillId,rng=Math.random){
     }
     if(p.hp<=0){delete state.run;b.status="lost";state.report={result:"lost",enemy:e.name,drops:[],xp:0,gold:0,levels:[]};events.push({text:"Você recuou para Veyr. Não perdeu seus equipamentos.",kind:"bad"});}
   }
-  if(b.status==="active"){p.mana=Math.min(stats.mana,p.mana+3);b.turn++;}
+  if(b.status==="active"){p.mana=Math.min(stats.mana,p.mana+(p.raceId==="human"?4:3));b.turn++;}
+
   if(b.curse>0)b.curse--;
+  if(b.boltMark>0)b.boltMark--;
   b.lastAction={skillId,damage,received,blocked,visual};b.logs=[...events,...b.logs].slice(0,35);
   return {ok:true,message:events[0]?.text||"Ação concluída."};
 }

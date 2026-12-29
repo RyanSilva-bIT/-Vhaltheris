@@ -4,6 +4,15 @@ const art=(id,name,icon,cost,cd,kind,power,description,extra={})=>({
  id,name,icon,cost,cd,kind,power,description,scale:1,...extra
 });
 const catalog={
+ assassin:[
+  art("silent","Execução Silenciosa","†",16,3,"damage",23,"Golpe físico. Soma 38 de dano se o alvo estiver abaixo de 40% dos PV.",{physical:true}),
+  art("dance","Dança das Lâminas","⚔",20,3,"damage",32,"Quatro golpes físicos com críticos independentes.",{physical:true,hits:4,scale:1.45})],
+ toxic:[
+  art("acid","Veneno Corrosivo","☣",14,4,"damage",8,"Reduz a defesa em até 5 e causa 9 de dano por 4 turnos, incluindo este.",{physical:true}),
+  art("detonate","Detonação Tóxica","✹",17,3,"damage",20,"Consome o veneno e soma 18 de dano por turno restante. Sem veneno, causa apenas o dano da adaga.",{physical:true})],
+ shade:[
+  art("mirror","Clone Sombrio","◈",15,5,"mirror",0,"Nos próximos 3 turnos, o clone repete 55% do dano direto. Turnos sem ataque também contam."),
+  art("phase","Passo Dimensional","☾",18,4,"damage",17,"Evita o ataque inimigo e contra-ataca com as adagas. Também funciona contra golpes fortes.",{physical:true})],
  sovereign:[
   art("marshal","Marcha dos Ossos","♜",14,3,"damage",10,"Ataca e convoca um guarda se estiver sozinho. Se já houver um aliado, restaura 22 PV dele.",{rally:true}),
   art("legion","Ordem da Legião","♛",22,4,"damage",16,"Com aliado vivo, soma duas vezes o ataque dele ao golpe. O aliado ainda age normalmente.",{order:true})],
@@ -38,8 +47,8 @@ const catalog={
   art("gale","Vento Cortante","ϟ",11,2,"damage",15,"Reduz em mais 1 turno a recarga de Raio Ancestral e Raízes da Terra.",{haste:["storm","earthbind"]}),
   art("thunder","Olho do Temporal","☈",23,4,"damage",24,"Contra golpe forte, soma 16 de dano e interrompe o ataque.",{counter:true})],
  hunter:[
-  art("mark","Marca da Caça","◎",11,3,"curse",15,"Marca por 3 turnos com +30% de dano recebido. Ignora a defesa.",{duration:3,pierce:true,physical:true}),
-  art("killshot","Flecha Fatal","➶",20,3,"damage",24,"Se o inimigo tiver até 40% dos PV, soma 32 de dano físico.",{execute:true,physical:true})],
+  art("mark","Virote Marcador","◎",9,3,"curse",15,"Balestra · ignora defesa e marca por 3 turnos (+30% de dano recebido).",{duration:3,pierce:true,physical:true}),
+  art("killshot","Disparo de Ruptura","➶",18,3,"damage",28,"Balestra · consome a marca para somar 12 de dano e interromper um golpe forte. Soma mais 32 se o alvo tiver até 40% dos PV.",{bolt:true,execute:true,physical:true})],
  ranger:[
   art("trip","Laço de Aço","⌘",15,4,"stun",12,"Interrompe o inimigo com um disparo físico e adianta Esquiva em 1 turno.",{haste:["dodge"],physical:true}),
   art("riposte","Contraflecha","➳",16,3,"damage",16,"Disparo físico. Contra golpe forte, interrompe e recupera até 15 PV.",{parry:true,physical:true})]

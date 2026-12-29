@@ -12,11 +12,14 @@ const hints={
  chaos:"Use Colapso logo após Fogo Caótico para consumir dois pulsos.",
  ancestral:"Mantenha o espírito vivo até o Eco para recuperar mana ao interromper.",
  tempest:"Use o Vento após Raízes da Terra. Reserve o Olho para um golpe forte.",
- hunter:"Marque o alvo pouco antes de ele cair para 40% dos PV e finalize com a Flecha.",
+ assassin:"Use Furtividade antes de uma sequência de golpes.",
+ toxic:"Aplique Veneno Corrosivo antes da Detonação Tóxica.",
+ shade:"Ataque nos três turnos seguintes ao Clone Sombrio.",
+ hunter:"Use o Virote Marcador e guarde a Ruptura para interromper um golpe forte.",
  ranger:"Alterne as duas interrupções contra os golpes fortes. Contraflecha só interrompe esses golpes."
 };
 console.log("# Vhaltheris • Guia de especializações\n\nEm Habilidades, escolha um ramo a partir do nível 2. A primeira escolha é grátis. Cada troca custa 2 cristais E. A maestria é mantida. A recarga indica quantos turnos completos é preciso esperar.\n");
-const labels={hp:"PV",mana:"mana",attack:"ataque",defense:"defesa",summonBonus:"ataque da invocação"};
+const labels={dex:"destreza",agi:"agilidade",hp:"PV",mana:"mana",attack:"ataque",defense:"defesa",summonBonus:"ataque da invocação"};
 for(const cl of Object.values(CLASSES)){
  console.log("## "+cl.name+"\n");
  for(const key of cl.branches){

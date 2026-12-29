@@ -1,0 +1,1 @@
+export const version="0.6.0"; export const edition={label:"",save:"vhaltheris-v02",backup:"vhaltheris-backup-02",audio:"vhaltheris-mix-051",animation:"vhaltheris-presentation"};

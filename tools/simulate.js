@@ -1,3 +1,4 @@
+import {variant,fabric} from "../src/data/armor.js";
 import {arsenal} from "../src/data/arsenal.js";
 import {createCharacter} from "../src/engine/state.js";
 import {beginCombat,performAction} from "../src/engine/combat.js";
@@ -13,7 +14,7 @@ function fight(classId,raceId,enemy,level,gear,smart,seed){
   p.branch=c.branches[0];p.attributes.vit=(level-1)*2;
   p.knownSkills.push(...c.unlock.filter(k=>SKILLS[k].unlockLevel<=level));
  }
- if(gear){p.equipment.weapon=arsenal[p.classId][2];p.equipment.armor="etherArmor";}
+ if(gear){p.equipment.weapon=arsenal[p.classId][2];p.equipment.armor=variant("etherArmor",fabric(p));}
  beginCombat(s,enemy);
  const b=s.battle;
  while(b.status==="active"&&b.turn<=60){

@@ -1,5 +1,7 @@
+import {edition,version} from "../edition.js";
+import {asset} from "../runtime.js";
 import {music,ambient,scene,soundId} from "./catalog.js";
-const key="vhaltheris-mix-051";
+const key=edition.audio;
 const volumes={music:35,ambient:21,sfx:65};
 let muted=false,ctx,master,enabled=false,current=["veil","rain"],panel;
 const groups={},playing={},cache=new Map();
@@ -13,7 +15,7 @@ try{
 function save(){
  try{localStorage.setItem(key,JSON.stringify({...volumes,muted}));}catch{}
 }
-const url=(group,id)=>new URL("../../assets/audio/"+group+"/"+id+".mp3",import.meta.url).href;
+const url=(group,id)=>asset("assets/audio/"+group+"/"+id+".mp3");
 function update(){
  if(!ctx)return;
  const now=ctx.currentTime;

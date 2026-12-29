@@ -1,0 +1,26 @@
+.dress-top,.numbers>div:not(.micro-heading){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dress-top{margin:0 0 16px;color:#ebd09b;font:18px Georgia,serif;flex-wrap:wrap;overflow-wrap:anywhere}
+.dress-top h2{font:normal 32px Georgia,serif}
+.dressing .pad{padding:18px}
+.rack{display:grid;gap:15px;min-width:0}
+.fitting{display:grid;grid-template-columns:1.5fr .9fr 1fr;align-items:center;padding:18px;gap:16px;background:radial-gradient(ellipse at 56% 46%,#55456655,transparent 56%),linear-gradient(135deg,#192633,#0e1620)}
+.slot-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:300px}
+.gear-cell,.engraving{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;background:radial-gradient(#23344a,#0a101a);border:1px solid var(--tone,#423b35);box-shadow:inset 0 0 0 3px #0f1822;border-radius:6px;color:#bbcad7}
+.engraving{color:#977d53;font-size:26px}
+.gear-cell:hover,.gear-cell[aria-pressed=true]{outline:2px solid #edc784;background:radial-gradient(#604b36,#151b20)}
+.gear-cell img,.gear-cell i{position:absolute;top:6%;height:65%;width:80%;object-fit:contain;font:24px Georgia;color:#617890;display:grid;place-items:center}
+.gear-cell small{position:absolute;bottom:5%;font-size:clamp(9px,.8vw,12px)}
+.figure{display:grid;gap:5px;text-align:center;color:#e8c78e;font:17px Georgia;min-width:0}
+.figure img{width:100%;height:clamp(130px,12vw,200px);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 12px #000)}
+.figure small,.numbers small{color:#a3b3c2;font:11px/1.4 system-ui}
+.numbers{font-size:13px;color:#c4d0db}
+.numbers>div{padding:6px 0;border-bottom:1px solid #34404e}
+.numbers em{font-style:normal;color:#84ddb1;font-size:11px}
+.numbers b{color:#fff;white-space:nowrap}
+.combat-strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #384859;padding:12px 0;text-align:center;color:#a4b7c8;font:12px system-ui}
+.combat-strip b{display:block;font:19px Georgia;color:#f3d492;margin-top:4px}
+.combat-strip div+div{border-left:1px solid #37414d}
+.dressing .item-detail button{width:100%;margin-top:10px}
+.dressing .inventory-grid>small{grid-column:1/-1}
+@media(max-width:1350px){.fitting{grid-template-columns:1.3fr 1fr}.numbers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:0 13px}.numbers .micro-heading,.numbers small{grid-column:1/-1}}
+@media(max-width:760px){.dressing .inventory-layout{display:flex;flex-direction:column}.dressing .rack{display:contents}.dressing .inventory-layout>*:not(.rack),.dressing .rack>*{width:100%}.dressing .rack>section:first-child{order:-1}.dressing .item-detail{order:0}.dressing .rack>*{order:1}.dressing .detail-art{float:right;width:65px;height:65px;margin:0 0 8px 8px}.gear-cell small{font-size:9px}.numbers{grid-template-columns:1fr 1fr}.fitting{padding:12px;gap:12px}.combat-strip{font-size:10px}.figure{font-size:15px}.dressing .pad{padding:13px}}

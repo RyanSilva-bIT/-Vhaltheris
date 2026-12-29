@@ -1,0 +1,24 @@
+body,body.creation-mode{background:#130f10;isolation:isolate;--outline:#58493b;--shadow:0 6px 22px #09040366}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#120c0c52,#0d080ad4),var(--world) center/cover}
+body .game-header,.create-top{background:#161113f2;border-color:#66513e}
+body .panel{background:linear-gradient(135deg,#211c1bf5,#151217f5);border-color:#554636}
+body .game-layout{gap:22px}
+body .fitting{background:linear-gradient(90deg,#1a1417eb,#19121ba1,#171216ee),var(--world) center/cover}
+body .profile-banner{background:radial-gradient(ellipse at top,#6f514963,transparent),#151118bb}
+body :is(.drop-icon,.recipe-row,.skill-row,.set-note,.gear-change,.empty-slot,.equipment-slot,.filter,.ingredient){background-color:#151217;border-color:#58483e}
+body .portal-visual{height:clamp(190px,17vw,295px);background-image:linear-gradient(0deg,#0d080bef,transparent 55%),var(--scene);background-position:center}
+body .portal-card.locked{opacity:.94}
+body .journey-scene{min-height:clamp(225px,34vh,440px)}
+body .abyss .journey-scene{background-blend-mode:normal;background-color:#131014}
+body .battle-arena{height:clamp(390px,53vh,610px);background-position:center}
+body .battle-top{background:linear-gradient(#100c11e3,transparent)}
+.vista{display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px;height:clamp(140px,21vh,265px);border-radius:8px;border:1px solid #98754a;background:linear-gradient(90deg,#100a0bdb,transparent 80%),linear-gradient(0deg,#130c1099,transparent),var(--world) center 54%/cover;margin-bottom:18px;box-shadow:var(--shadow)}
+.vista span{font-size:11px;letter-spacing:4px;color:#ebc78b}
+.vista b{font:normal clamp(23px,2.5vw,36px) Georgia;color:#fff0d3;text-shadow:1px 2px 4px black}
+.main-view>.section-title,.main-view>.dress-top{background:#130d10cf;border-radius:6px;padding:15px}
+@media(max-width:760px){body .battle-arena{height:345px}.vista{height:118px;padding:14px}.game-layout{gap:12px}}
+body .battle-arena .arena-floor{background:linear-gradient(0deg,#100e11a6,transparent 34%)}
+body .portal-name h3,body .battle-top h2{text-shadow:0 2px 5px #08040a}
+body .game-header{backdrop-filter:blur(12px)}
+body .creation-preview{background-position:center}
+body .main-view{min-width:0}

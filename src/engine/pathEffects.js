@@ -27,6 +27,11 @@ export function pathEffects(s,b,p,e,stats,events){
  if(s.rot)b.dot={ticks:3,damage:s.rot,name:s.name};
  if(s.ignite&&b.dot){bonus+=18*b.dot.ticks;b.dot=null;}
  if(s.counter&&heavy)bonus+=16;
+ const rupture=s.bolt&&b.boltMark>0;
+ if(rupture){
+   bonus+=12;b.boltMark=0;
+   note("Marca consumida · +12 de dano.");
+ }
  if(s.execute&&b.enemyHp<=e.hp*.4)bonus+=32;
  if(s.pierce)bonus+=e.defense;
  for(const id of s.haste||[])b.wait[id]=Math.max(0,(b.wait[id]||0)-1);
@@ -34,7 +39,7 @@ export function pathEffects(s,b,p,e,stats,events){
  const hp=Math.min(stats.hp-p.hp,s.mend||(s.parry&&heavy?15:0));
  if(mana){p.mana+=mana;note("Mana: +"+mana);}
  if(hp){p.hp+=hp;note("Vida: +"+hp);}
- const stop=Boolean((s.silence&&b.curse)||((s.counter||s.parry)&&heavy));
+ const stop=Boolean((rupture&&heavy)||(s.silence&&b.curse)||((s.counter||s.parry)&&heavy));
  if(stop)note("Ataque inimigo interrompido.");
  return {bonus,stop};
 }

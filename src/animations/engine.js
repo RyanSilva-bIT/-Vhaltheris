@@ -1,10 +1,11 @@
+import {edition,version} from "../edition.js";
 import {effects} from "./catalog.js";
 import {draw} from "./draw.js";
 import {cue,unlock} from "../audio/mixer.js";
 import {SKILLS} from "../data/skills.js";
 import {ASSETS} from "../data/assets.js";
 
-const key="vhaltheris-presentation";
+const key=edition.animation;
 const settings={speed:globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches?0:1};
 try{
  const saved=JSON.parse(localStorage.getItem(key));

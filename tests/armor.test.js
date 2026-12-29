@@ -39,7 +39,11 @@ for(const [id,set] of Object.entries(sets)){
   const s=game(),p=s.player;
   removeGear(s,"armor");
   const expected=getStats(p);
-  function sum(b){for(const [k,v] of Object.entries(b))expected[k]+=v;}
+  function sum(b){for(const [k,v] of Object.entries(b)){
+    expected[k]+=v;
+    if(k==="spi"){expected.mana+=5*v;expected.resist+=v;}
+    if(k==="int"){expected.magic+=v;expected.summonBonus+=v;}
+  }}
   for(const [i,d] of drops.entries()){
    const key=d.item+(i?"_forge":"");
    addItem(p,key);assert.ok(equipItem(s,key).ok);sum(armorItems[key].bonus);
@@ -47,7 +51,7 @@ for(const [id,set] of Object.entries(sets)){
   }
   const key=drops[0].item+"_forge";
   addItem(p,key);equipItem(s,key);sum(armorItems[key].bonus);sum(set.complete);
-  for(const [k,v] of Object.entries(armorItems[drops[0].item].bonus))expected[k]-=v;
+  for(const [k,v] of Object.entries(armorItems[drops[0].item].bonus))sum({[k]:-v});
   assert.deepEqual(getStats(p),expected);
   assert.match(inventoryView(s,{}),/✓ 3 forjadas/);
   fullRecovery(p);s.battle={status:"active"};
@@ -63,5 +67,5 @@ test("Save anterior mantém manto, espaços novos vazios e lista de saques",()=>
  saveGame(s,storage);const t=loadGame(storage);
  assert.deepEqual(t.player.equipment,game().player.equipment);
  const html=portalsView(t);
- for(const item of Object.values(armorItems))if(!item.forged)assert.ok(html.includes(item.name));
+ for(const item of Object.values(armorItems))if(!item.forged&&item.material==="cloth")assert.ok(html.includes(item.name));
 });

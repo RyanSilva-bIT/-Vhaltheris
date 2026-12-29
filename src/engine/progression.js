@@ -1,3 +1,5 @@
+import {canEquip} from "../data/items.js";
+import {addItem,syncRangedWeapon} from "./state.js";
 import {xpNeeded,rankAt} from "../data/balance.js";
 import { CLASSES } from "../data/characters.js";
 import { SKILLS } from "../data/skills.js";
@@ -16,7 +18,7 @@ export function skillStatus(player,skillId) {
   const skill=SKILLS[skillId];
   if(skill?.branch){
     const active=skill.branch===player.branch;
-    const known=active&&player.level>=skill.unlockLevel;
+    const known=active&&(player.level>=skill.unlockLevel);
     return {known,ready:false,reason:known?"Técnica exclusiva ativa":active?"Libera automaticamente no nível "+skill.unlockLevel:"Requer outra ramificação"};
   }
   if(!CLASSES[player.classId].unlock.includes(skillId))return {known:false,ready:false,reason:"Outra classe"};
@@ -38,5 +40,10 @@ export function setBranch(state,id) {
   if(!CLASSES[p.classId].branches.includes(id))return {ok:false,message:"Especialização incompatível."};
   if(p.branch===id)return {ok:false,message:"Esta especialização já está ativa."};
   if(p.branch&&!removeItem(p,"etherE",2))return {ok:false,message:"Você precisa de 2 cristais de Éter E."};
-  p.branch=id;fullRecovery(p);logEvent(state,"Especialização alterada.","skill");return {ok:true,message:"Especialização configurada."};
+  p.branch=id;
+  syncRangedWeapon(p);
+  for(const [slot,item] of Object.entries(p.equipment)){
+    if(item&&!canEquip(p,item)){addItem(p,item);p.equipment[slot]=null;logEvent(state,"Peça incompatível devolvida à bolsa.","loot");}
+  }
+  fullRecovery(p);logEvent(state,"Especialização alterada.","skill");return {ok:true,message:"Especialização configurada."};
 }

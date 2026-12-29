@@ -3,6 +3,11 @@ import {PATH_SKILLS} from "./paths.js";
 // scale = fração do ataque do personagem adicionada à potência base.
 export const SKILLS = {
   ...PATH_SKILLS,
+  twin:{name:"Golpe Duplo",icon:"⚔",color:"steel",cost:11,cd:1,kind:"damage",power:18,scale:1.15,physical:true,hits:2,description:"Dois ataques físicos. Cada adaga pode causar um crítico independente."},
+  stealth:{name:"Furtividade",icon:"◐",color:"violet",cost:12,cd:4,kind:"veil",description:"Evita o ataque deste turno e aumenta o próximo ataque direto em 40%."},
+  cut:{name:"Corte Profundo",icon:"〽",color:"amber",cost:14,cd:3,kind:"damage",physical:true,power:10,scale:.9,description:"Provoca sangramento de 7 PV por 3 turnos, incluindo este."},
+  ambush:{name:"Emboscada",icon:"◆",color:"gold",cost:16,cd:2,unlockLevel:2,kind:"damage",physical:true,power:18,scale:1.1,description:"Em Furtividade, soma 14 de dano antes do bônus de 40%."},
+  smoke:{name:"Bomba de Fumaça",icon:"☁",color:"steel",cost:13,cd:4,unlockLevel:3,kind:"mist",description:"O inimigo tem 50% de chance de errar por 2 turnos, inclusive em golpes fortes."},
   basic:{name:"Ataque básico",icon:"⚔",color:"steel",cost:0,kind:"damage",power:6,scale:1,description:"Ataque sem consumir mana."},
   raise:{name:"Erguer Esqueleto",icon:"☠",color:"bone",cost:18,kind:"summon",summon:{name:"Esqueleto",sprite:"skeleton",hp:42,attack:12},description:"Invoca um esqueleto que ataca a cada turno. Se já existir, restaura sua vida."},
   curse:{name:"Maldição da Ruína",icon:"☩",color:"violet",cost:15,kind:"curse",power:14,scale:.6,duration:3,description:"Inflige dano e aumenta em 30% o dano recebido pelo inimigo durante 3 turnos."},
@@ -29,10 +34,10 @@ export const SKILLS = {
   spirit:{name:"Espírito Guardião",icon:"◇",color:"teal",cost:19,kind:"summon",summon:{name:"Espírito Guardião",sprite:"skeleton",hp:45,attack:11},description:"Invoca um aliado espiritual."},
   earthbind:{name:"Raízes da Terra",icon:"⌘",color:"green",cost:22,kind:"stun",power:22,scale:1,duration:1,unlockLevel:2,description:"Prende o alvo durante um turno."},
   renewal:{name:"Renovação",icon:"✚",color:"green",cost:25,kind:"heal",power:60,unlockLevel:3,description:"Recupera 60 PV."},
-  shot:{name:"Tiro Preciso",icon:"➶",color:"green",cost:13,kind:"damage",power:24,scale:1.2,description:"Uma flecha certeira de alto dano."},
-  venom:{name:"Flecha Envenenada",icon:"➶",color:"teal",cost:17,kind:"curse",power:17,scale:.8,duration:3,description:"Enfraquece o alvo durante três turnos."},
+  shot:{name:"Tiro Preciso",icon:"➶",color:"green",cost:13,kind:"damage",power:24,scale:1.2,description:"Um disparo certeiro de alto dano."},
+  venom:{name:"Disparo Envenenado",icon:"➶",color:"teal",cost:17,kind:"curse",power:17,scale:.8,duration:3,description:"Enfraquece o alvo durante três turnos."},
   dodge:{name:"Esquiva",icon:"◈",color:"steel",cost:15,kind:"guard",power:35,description:"Evita até 35 pontos de dano no próximo ataque. Contra golpe forte, reduz primeiro 80% do dano."},
   pierce:{name:"Tiro Perfurante",icon:"➶",color:"gold",cost:23,kind:"damage",power:39,scale:1.3,unlockLevel:2,description:"Perfura as defesas do adversário."},
   snare:{name:"Armadilha",icon:"⌘",color:"green",cost:22,kind:"stun",power:22,scale:1,duration:1,unlockLevel:3,description:"Imobiliza o inimigo por um turno."}
 };
-export const EFFECT_LABELS = {damage:"Dano",summon:"Invocação",curse:"Maldição",guard:"Proteção",heal:"Cura",drain:"Drenagem",stun:"Controle"};
+export const EFFECT_LABELS = {veil:"Furtividade",mist:"Fumaça",mirror:"Clone",damage:"Dano",summon:"Invocação",curse:"Maldição",guard:"Proteção",heal:"Cura",drain:"Drenagem",stun:"Controle"};

@@ -111,16 +111,45 @@ Mantenha o espírito vivo até o Eco para recuperar mana ao interromper.
 
 Use o Vento após Raízes da Terra. Reserve o Olho para um golpe forte.
 
+## Ladino
+
+### Assassino
+
++4 ataque · +2 destreza
+
+- **Execução Silenciosa** · Nv. 2 · 16 MP · 3 turnos. Golpe físico. Soma 38 de dano se o alvo estiver abaixo de 40% dos PV.
+- **Dança das Lâminas** · Nv. 4 · 20 MP · 3 turnos. Quatro golpes físicos com críticos independentes.
+
+Use Furtividade antes de uma sequência de golpes.
+
+### Alquimista Sombrio
+
++18 mana · +12 PV
+
+- **Veneno Corrosivo** · Nv. 2 · 14 MP · 4 turnos. Reduz a defesa em até 5 e causa 9 de dano por 4 turnos, incluindo este.
+- **Detonação Tóxica** · Nv. 4 · 17 MP · 3 turnos. Consome o veneno e soma 18 de dano por turno restante. Sem veneno, causa apenas o dano da adaga.
+
+Aplique Veneno Corrosivo antes da Detonação Tóxica.
+
+### Andarilho das Sombras
+
++5 agilidade · +12 mana
+
+- **Clone Sombrio** · Nv. 2 · 15 MP · 5 turnos. Nos próximos 3 turnos, o clone repete 55% do dano direto. Turnos sem ataque também contam.
+- **Passo Dimensional** · Nv. 4 · 18 MP · 4 turnos. Evita o ataque inimigo e contra-ataca com as adagas. Também funciona contra golpes fortes.
+
+Ataque nos três turnos seguintes ao Clone Sombrio.
+
 ## Arqueiro
 
 ### Caçador
 
 +7 ataque
 
-- **Marca da Caça** · Nv. 2 · 11 MP · 3 turnos. Marca por 3 turnos com +30% de dano recebido. Ignora a defesa.
-- **Flecha Fatal** · Nv. 4 · 20 MP · 3 turnos. Se o inimigo tiver até 40% dos PV, soma 32 de dano físico.
+- **Virote Marcador** · Nv. 2 · 9 MP · 3 turnos. Balestra · ignora defesa e marca por 3 turnos (+30% de dano recebido).
+- **Disparo de Ruptura** · Nv. 4 · 18 MP · 3 turnos. Balestra · consome a marca para somar 12 de dano e interromper um golpe forte. Soma mais 32 se o alvo tiver até 40% dos PV.
 
-Marque o alvo pouco antes de ele cair para 40% dos PV e finalize com a Flecha.
+Use o Virote Marcador e guarde a Ruptura para interromper um golpe forte.
 
 ### Sentinela
 

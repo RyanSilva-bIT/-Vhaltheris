@@ -1,10 +1,11 @@
+import {getStats} from "../engine/state.js";
 import {attributes,points,ranks,intent,cooldown} from "../data/balance.js";
 import {btn} from "./components.js";
 export function attributePanel(state){
- const p=state.player,free=points(p),busy=state.battle?.status==="active";
+ const p=state.player,total=getStats(p),free=points(p),busy=state.battle?.status==="active";
  const next=ranks.find(([n])=>n>p.level);
  const cells=Object.entries(attributes).map(([key,[label,description]])=>
-  `<div class="attr"><div><b>${label} · ${p.attributes[key]||0}</b><small>${description}</small></div>
+  `<div class="attr"><div><b>${label} · ${total[key]}</b>${total[key]>(p.attributes[key]||0)?'<small>Equipamento +'+(total[key]-(p.attributes[key]||0))+'</small>':''}<small>${description}</small></div>
    <button data-action="allocate" data-id="${key}" aria-label="Aumentar ${label}" ${busy||!free?"disabled":""}>+</button></div>`
  ).join("");
  return `<section class="panel panel-pad training">
@@ -15,6 +16,7 @@ export function attributePanel(state){
  ${btn("Redistribuir · 2 cristais E","allocate","reset",busy||!Object.keys(p.attributes).length||!(p.inventory.etherE>=2),"secondary")}</div></section>`;
 }
 export function forecast(b,e,stats){
+
  const m=intent(b,e,stats);
  return `<div class="forecast ${m.special?"danger-turn":""}">
  <b>${m.name} → ${m.summon?b.summon.name:"Você"}</b>
