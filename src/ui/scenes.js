@@ -1,6 +1,12 @@
 import {asset} from "../runtime.js";
 import {PORTALS} from "../data/world.js";
-export const imagePath=id=>asset("assets/scenes/"+id+".webp");
+// Variáveis CSS podem ser usadas em folhas dentro de styles/.
+// Resolva o endereço pelo documento antes de passar a imagem ao CSS.
+export function imagePath(id,base=globalThis.document?.baseURI){
+ const path=asset("assets/scenes/"+id+".webp");
+ if(!base||path.startsWith("data:"))return path;
+ return new URL(path,base).href;
+}
 const places={campaign:["city","Veyr · Praça da Ordem"],inventory:["tavern","Taverna do Cervo"],skills:["library","Biblioteca da Ordem"],craft:["forge","Forja de Veyr"],professions:["forest","Bosque de Freixo"],journal:["tavern","Mesa do cronista"],portals:["circle","Círculo dimensional"]};
 export function sceneId(s){
  if(!s)return "city";

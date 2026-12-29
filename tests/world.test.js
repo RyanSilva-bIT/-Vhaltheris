@@ -51,3 +51,12 @@ test("Passivas de combate e limite de crítico",()=>{
  p.raceId="abyssal";assert.equal(getStats(p).magic,3);
  p.raceId="undead";assert.equal(getStats(p).summonBonus,3);
 });
+
+test("Os fundos usam a raiz do jogo mesmo quando o CSS está em styles/",()=>{
+ for(const base of ["https://ryansilva-bit.github.io/-Vhaltheris/","http://localhost:5500/"]){
+  for(const id of ["city","forest","library","tavern","crypt4","E","S"]){
+   const path=imagePath(id,base+"index.html");
+   assert.equal(new URL(path,base+"styles/game.css").href,base+"assets/scenes/"+id+".webp");
+  }
+ }
+});
