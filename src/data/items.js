@@ -1,13 +1,12 @@
+import {weapons,weaponRecipes} from "./arsenal.js";
+import {armorItems,armorRecipes} from "./armor.js";
 export const RARITIES = {common:{name:"Comum",color:"#b1b7c1"},uncommon:{name:"Incomum",color:"#71c891"},rare:{name:"Raro",color:"#79b5ed"},epic:{name:"Épico",color:"#bb91e6"},legendary:{name:"Lendário",color:"#e9bd70"}};
 export const ITEMS = {
-  staff:{name:"Cajado de Aprendiz",icon:"staff",rarity:"common",type:"equipment",slot:"weapon",bonus:{attack:3},description:"Cajado simples para canalizar Éter."},
-  sword:{name:"Espada de Ferro",icon:"sword",rarity:"common",type:"equipment",slot:"weapon",bonus:{attack:4},description:"Uma lâmina confiável de ferreiro."},
-  bow:{name:"Arco de Freixo",icon:"bow",rarity:"common",type:"equipment",slot:"weapon",bonus:{attack:4},description:"Arco leve de madeira comum."},
+  ...armorItems,...weapons,
   cloak:{name:"Manto de Viagem",icon:"armor",rarity:"common",type:"equipment",slot:"armor",bonus:{defense:1,hp:5},description:"Proteção básica de um viajante."},
-  etherBlade:{name:"Lâmina de Éter",icon:"sword",rarity:"uncommon",type:"equipment",slot:"weapon",bonus:{attack:9},description:"Arma reforçada com cristal dimensional."},
-  etherStaff:{name:"Cajado Prismático",icon:"staff",rarity:"rare",type:"equipment",slot:"weapon",bonus:{attack:10,mana:20},description:"Cajado que amplifica magia através do Éter."},
   etherArmor:{name:"Armadura Rúnica",icon:"armor",rarity:"rare",type:"equipment",slot:"armor",bonus:{defense:5,hp:20},description:"Malha gravada com inscrições protetoras."},
-  guardianRing:{name:"Anel do Guardião",icon:"ring",rarity:"epic",type:"equipment",slot:"accessory",bonus:{attack:5,defense:3,mana:15},description:"Uma relíquia raramente obtida nas ruínas."},
+  guardianRing:{name:"Anel do Guardião",icon:"ring",rarity:"epic",type:"equipment",slot:"accessory",bonus:{attack:3,defense:2,mana:10},description:"Uma relíquia raramente obtida nas ruínas."},
+  seal:{name:"Selo do Vigia",icon:"ring",rarity:"epic",type:"equipment",slot:"accessory",bonus:{attack:5,defense:2,hp:12},description:"Relíquia forjada com cristais da Fenda."},
   potion:{name:"Poção de Vida",icon:"potion",rarity:"common",type:"consumable",heal:50,description:"Restaura 50 PV."},
   herb:{name:"Erva Silvestre",icon:"herb",rarity:"common",type:"material",description:"Ingrediente de alquimia."},
   wood:{name:"Madeira de Freixo",icon:"wood",rarity:"common",type:"material",description:"Matéria-prima de fabricação."},
@@ -19,10 +18,10 @@ export const ITEMS = {
   grimoire:{name:"Fragmento de Grimório",icon:"book",rarity:"rare",type:"material",description:"Conhecimento arcano. Usado para aprender habilidades avançadas."}
 };
 export const RECIPES = [
-  {id:"potionRecipe",item:"potion",amount:2,profession:"alchemy",level:1,ingredients:{herb:3}},
-  {id:"bladeRecipe",item:"etherBlade",profession:"smithing",level:1,ingredients:{iron:3,etherE:2,wood:1}},
-  {id:"staffRecipe",item:"etherStaff",profession:"smithing",level:1,ingredients:{wood:4,etherE:4,core:1}},
+  {id:"potionRecipe",item:"potion",amount:1,profession:"alchemy",level:1,ingredients:{herb:3}},
+  {id:"sealRecipe",item:"seal",gold:120,profession:"smithing",level:2,ingredients:{etherD:5,core:2,bone:6}},
   {id:"armorRecipe",item:"etherArmor",profession:"smithing",level:2,ingredients:{iron:5,etherE:3}},
+  ...weaponRecipes,...armorRecipes,
 ];
 export const PROFESSIONS = {
   mining:{name:"Mineração",icon:"ore",description:"Extraia minérios de jazidas comuns.",gather:"iron"},
@@ -31,3 +30,8 @@ export const PROFESSIONS = {
   smithing:{name:"Forja",icon:"sword",description:"Crie equipamentos com materiais coletados."},
   alchemy:{name:"Alquimia",icon:"potion",description:"Produza consumíveis e elixires."}
 };
+
+export function canEquip(player,id){
+ const item=ITEMS[id];
+ return item?.type==="equipment"&&(!item.classId||item.classId===player.classId);
+}

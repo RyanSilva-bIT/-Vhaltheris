@@ -1,17 +1,24 @@
+import {xpNeeded,rankAt} from "../data/balance.js";
 import { CLASSES } from "../data/characters.js";
 import { SKILLS } from "../data/skills.js";
 import { getStats, removeItem, fullRecovery, logEvent } from "./state.js";
 
-export const xpNeeded=level=>100+(level-1)*45;
+export {xpNeeded};
 export function awardXp(player,amount) {
   player.xp+=amount;const levels=[];
   while(player.xp>=xpNeeded(player.level)){player.xp-=xpNeeded(player.level);player.level++;levels.push(player.level);}
+  player.rank=rankAt(player.level);
   if(levels.length)fullRecovery(player);
   return levels;
 }
 export function skillStatus(player,skillId) {
   if(player.knownSkills.includes(skillId))return {known:true,ready:false,reason:"Habilidade conhecida"};
   const skill=SKILLS[skillId];
+  if(skill?.branch){
+    const active=skill.branch===player.branch;
+    const known=active&&player.level>=skill.unlockLevel;
+    return {known,ready:false,reason:known?"Técnica exclusiva ativa":active?"Libera automaticamente no nível "+skill.unlockLevel:"Requer outra ramificação"};
+  }
   if(!CLASSES[player.classId].unlock.includes(skillId))return {known:false,ready:false,reason:"Outra classe"};
   const levelOk=player.level>=skill.unlockLevel;
   const bookOk=(player.inventory.grimoire||0)>=1;

@@ -1,0 +1,11 @@
+.mix-dialog{margin:auto;position:fixed;inset:0;padding:22px;width:min(380px,92vw);background:linear-gradient(155deg,#1d2b38,#0e151e);border:1px solid #af915e;color:#f0e4cb;border-radius:10px;box-shadow:0 14px 54px #0009}
+.mix-dialog::backdrop{background:#040910ad}
+.mix-dialog form,.mix-dialog>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.mix-dialog form{flex-direction:row-reverse}
+.mix-dialog button,.mix-open{background:#202c37;border:1px solid #89734e;border-radius:5px;color:#f0d59b;padding:7px 11px;font:600 13px system-ui}
+.mix-dialog button:hover,.mix-open:hover{background:#443522}
+.mix-dialog label{display:block;font:500 14px system-ui;margin:18px 0;color:#e5e8eb}
+.mix-dialog output{float:right;color:#e9c88a;font-variant-numeric:tabular-nums}
+.mix-dialog input{width:100%;accent-color:#dbb46e;margin:10px 0 0;cursor:pointer;padding:0}
+.mix-dialog p{font:13px/1.5 system-ui;color:#b4c8d7;margin:9px 0 20px}
+@media(max-width:600px){.create-top .version{display:none}.mix-open{padding:6px;font-size:12px}}
